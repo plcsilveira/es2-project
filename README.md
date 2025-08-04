@@ -193,38 +193,6 @@ Adaptadores de saída usando SQLAlchemy.
 | **PDM**          | Gerenciador de Pacotes | Ferramenta moderna que unifica o gerenciamento de dependências e ambientes virtuais, seguindo os padrões da PEP 582. Simplifica o setup do projeto e garante a reprodutibilidade do ambiente.                                                        |
 | **Pytest**       | Framework de Testes    | Padrão de fato para testes em Python, conhecido por sua simplicidade, sintaxe limpa e pelo poderoso sistema de fixtures, que é essencial para criar testes de integração limpos e isolados.                                                          |
 
-## Configuração do Ambiente e Instalação
-
-Siga os passos abaixo para configurar o ambiente de desenvolvimento local.
-
-**Pré-requisitos:**
-
-- Python 3.12 ou superior
-- PDM instalado (siga as [instruções de instalação oficiais](https://pdm-project.org/latest/#installation))
-- Docker e Docker Compose instalados
-
-**Passos:**
-
-1.  **Clone o repositório:**
-
-    ```bash
-    git clone <url-do-seu-repositorio>
-    cd es2-project
-    ```
-
-2.  **Inicie o banco de dados:**
-    Este comando irá baixar a imagem do PostgreSQL (apenas na primeira vez) e iniciar o contêiner em segundo plano.
-
-    ```bash
-    docker-compose up -d
-    ```
-
-3.  **Instale as dependências do Python:**
-    O PDM irá criar um ambiente virtual (`.venv`) automaticamente e instalar todas as dependências listadas no arquivo `pyproject.toml`.
-    ```bash
-    pdm install
-    ```
-
 **Decisão de Design: Acoplamento do Domínio com o ORM**
 Neste projeto, as entidades de domínio (em core/domain/) herdam de db.Model do SQLAlchemy. Estamos cientes de que isso cria um leve acoplamento técnico entre o núcleo da aplicação e o framework de persistência.
 
@@ -297,11 +265,10 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
    - Implementa regras de negócio
    - Mantém invariantes do domínio
 
-
-
 ### 1. Divisão em Três Domínios Principais ✅
 
 1. **Core (Domain Model)** ✅
+
    - Localização: core
    - Entidades em `/core/domain/`
    - Serviços em `/core/services/`
@@ -309,6 +276,7 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
    - Implementa todas as regras de negócio
 
 2. **Portas e Adaptadores** ✅
+
    - **Portas de Entrada** ✅
      - Definidas em `/core/ports/`
      - `ILocacaoService`, `IClienteService`
@@ -325,6 +293,7 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
 ### 2. Requisitos Específicos do Módulo de Gestão de Locações
 
 1. **Definição das Entidades e Casos de Uso** ✅
+
    ```python
    # Entidades implementadas:
    - Jogo (core/domain/jogo.py)
@@ -334,6 +303,7 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
    ```
 
 2. **Implementação do Domain Model** ✅
+
    ```python
    # Serviços implementados:
    - ServicoDeLocacao (core/services/locacao_service.py)
@@ -343,16 +313,18 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
    ```
 
 3. **Definição de Portas** ✅
+
    ```python
    # Portas de Entrada:
    - ILocacaoService (core/ports/locacao_service.py)
-   
+
    # Portas de Saída:
    - ILocacaoRepository (core/ports/locacao_repository.py)
    - IJogoRepository (core/ports/jogo_repository.py)
    ```
 
 4. **Implementação de Adaptadores** ✅
+
    ```python
    # Adaptador de Entrada:
    - LocacaoController (adapters/rest/locacao_controller.py)
@@ -360,7 +332,7 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
      - GET /locacoes/{id}
      - POST /locacoes/{id}/jogos
      - POST /locacoes/{id}/cancelar
-   
+
    # Adaptador de Saída:
    - SQLLocacaoRepository (adapters/persistence/sql_locacao_repository.py)
    ```
@@ -368,11 +340,13 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
 ### Resultado Esperado ✅
 
 1. **Desacoplamento** ✅
+
    - Core independente de frameworks
    - Comunicação via interfaces
    - Injeção de dependências
 
 2. **Testabilidade** ✅
+
    - Scripts de teste implementados
    - Testes de API funcionando
    - Facilidade para mockar dependências
@@ -385,6 +359,7 @@ A abordagem adotada — um padrão comum em ecossistemas como Flask, Django e Sp
 ### Conclusão
 
 A implementação está **adequada** aos requisitos da atividade, apresentando:
+
 - ✅ Arquitetura Hexagonal corretamente implementada
 - ✅ Separação clara entre core, portas e adaptadores
 - ✅ Todas as entidades e casos de uso solicitados
